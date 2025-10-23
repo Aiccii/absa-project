@@ -1,0 +1,432 @@
+{
+  "test_samples": [
+    {
+      "id": 1,
+      "text": "The pizza was delicious.",
+      "domain": "restaurant",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "pizza",
+          "sentiment": "positive",
+          "opinion_words": ["delicious"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "The service was terrible.",
+      "domain": "restaurant",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "service",
+          "sentiment": "negative",
+          "opinion_words": ["terrible"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "The atmosphere was pleasant.",
+      "domain": "restaurant",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "atmosphere",
+          "sentiment": "positive",
+          "opinion_words": ["pleasant"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "The screen is bright and clear.",
+      "domain": "electronics",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "screen",
+          "sentiment": "positive",
+          "opinion_words": ["bright", "clear"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "Battery life is disappointing.",
+      "domain": "electronics",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "battery life",
+          "sentiment": "negative",
+          "opinion_words": ["disappointing"]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "The staff was friendly and helpful.",
+      "domain": "restaurant",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "staff",
+          "sentiment": "positive",
+          "opinion_words": ["friendly", "helpful"]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "The price was reasonable.",
+      "domain": "general",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "price",
+          "sentiment": "positive",
+          "opinion_words": ["reasonable"]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "Great location near the subway.",
+      "domain": "restaurant",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "location",
+          "sentiment": "positive",
+          "opinion_words": ["great"]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "The room was spacious and clean.",
+      "domain": "hotel",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "room",
+          "sentiment": "positive",
+          "opinion_words": ["spacious", "clean"]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Poor sound quality.",
+      "domain": "electronics",
+      "difficulty": "simple",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "sound quality",
+          "sentiment": "negative",
+          "opinion_words": ["poor"]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "The food was great but the atmosphere was too noisy.",
+      "domain": "restaurant",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive",
+          "opinion_words": ["great"]
+        },
+        {
+          "aspect": "atmosphere",
+          "sentiment": "negative",
+          "opinion_words": ["noisy"]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "The pasta was amazing but the service was slow.",
+      "domain": "restaurant",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "pasta",
+          "sentiment": "positive",
+          "opinion_words": ["amazing"]
+        },
+        {
+          "aspect": "service",
+          "sentiment": "negative",
+          "opinion_words": ["slow"]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "While the laptop has excellent performance, the battery life is poor.",
+      "domain": "electronics",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "performance",
+          "sentiment": "positive",
+          "opinion_words": ["excellent"]
+        },
+        {
+          "aspect": "battery life",
+          "sentiment": "negative",
+          "opinion_words": ["poor"]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "The appetizers were bland but the main course was outstanding.",
+      "domain": "restaurant",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "appetizers",
+          "sentiment": "negative",
+          "opinion_words": ["bland"]
+        },
+        {
+          "aspect": "main course",
+          "sentiment": "positive",
+          "opinion_words": ["outstanding"]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Fast service and delicious food, but the portions were tiny.",
+      "domain": "restaurant",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "service",
+          "sentiment": "positive",
+          "opinion_words": ["fast"]
+        },
+        {
+          "aspect": "food",
+          "sentiment": "positive",
+          "opinion_words": ["delicious"]
+        },
+        {
+          "aspect": "portions",
+          "sentiment": "negative",
+          "opinion_words": ["tiny"]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "The screen is beautiful but the keyboard feels cheap.",
+      "domain": "electronics",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "screen",
+          "sentiment": "positive",
+          "opinion_words": ["beautiful"]
+        },
+        {
+          "aspect": "keyboard",
+          "sentiment": "negative",
+          "opinion_words": ["cheap"]
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "Great price for the quality, though delivery took forever.",
+      "domain": "general",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "price",
+          "sentiment": "positive",
+          "opinion_words": ["great"]
+        },
+        {
+          "aspect": "delivery",
+          "sentiment": "negative",
+          "opinion_words": ["forever"]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "The hotel location is perfect, though the room was small and the wifi was slow.",
+      "domain": "hotel",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "location",
+          "sentiment": "positive",
+          "opinion_words": ["perfect"]
+        },
+        {
+          "aspect": "room",
+          "sentiment": "negative",
+          "opinion_words": ["small"]
+        },
+        {
+          "aspect": "wifi",
+          "sentiment": "negative",
+          "opinion_words": ["slow"]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "Amazing pizza and pasta, but our waiter seemed overwhelmed.",
+      "domain": "restaurant",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "pizza",
+          "sentiment": "positive",
+          "opinion_words": ["amazing"]
+        },
+        {
+          "aspect": "pasta",
+          "sentiment": "positive",
+          "opinion_words": ["amazing"]
+        },
+        {
+          "aspect": "waiter",
+          "sentiment": "negative",
+          "opinion_words": ["overwhelmed"]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "The phone has a stunning camera but terrible battery life.",
+      "domain": "electronics",
+      "difficulty": "complex",
+      "source": "manual",
+      "ground_truth": [
+        {
+          "aspect": "camera",
+          "sentiment": "positive",
+          "opinion_words": ["stunning"]
+        },
+        {
+          "aspect": "battery life",
+          "sentiment": "negative",
+          "opinion_words": ["terrible"]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "The food was not good at all.",
+      "domain": "restaurant",
+      "difficulty": "edge_case",
+      "source": "manual",
+      "note": "Negation handling test",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "negative",
+          "opinion_words": ["not good"]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "It took forever to get our order.",
+      "domain": "restaurant",
+      "difficulty": "edge_case",
+      "source": "manual",
+      "note": "Implicit aspect - service not mentioned",
+      "ground_truth": [
+        {
+          "aspect": "service",
+          "sentiment": "negative",
+          "opinion_words": ["forever"],
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "Way too expensive for what you get.",
+      "domain": "general",
+      "difficulty": "edge_case",
+      "source": "manual",
+      "note": "Implicit aspect - price not mentioned",
+      "ground_truth": [
+        {
+          "aspect": "price",
+          "sentiment": "negative",
+          "opinion_words": ["expensive"],
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "The waiter was friendly but I ordered the steak and it was cold.",
+      "domain": "restaurant",
+      "difficulty": "edge_case",
+      "source": "manual",
+      "note": "Coreference resolution - 'it' refers to 'steak'",
+      "ground_truth": [
+        {
+          "aspect": "waiter",
+          "sentiment": "positive",
+          "opinion_words": ["friendly"]
+        },
+        {
+          "aspect": "steak",
+          "sentiment": "negative",
+          "opinion_words": ["cold"]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "Oh great, another 30 minute wait for a table.",
+      "domain": "restaurant",
+      "difficulty": "edge_case",
+      "source": "manual",
+      "note": "Sarcasm - 'great' is actually negative",
+      "ground_truth": [
+        {
+          "aspect": "wait",
+          "sentiment": "negative",
+          "opinion_words": ["great"],
+          "sarcasm": true
+        }
+      ]
+    }
+  ]
+}
