@@ -40,7 +40,10 @@ from huggingface_hub import InferenceClient
 from dotenv import load_dotenv
 import spacy
 from typing import List
-from src.base import ABSAAnalyzer, AspectSentiment
+try:
+    from src.base import ABSAAnalyzer, AspectSentiment
+except ModuleNotFoundError:
+    from base import ABSAAnalyzer, AspectSentiment
 
 load_dotenv()
 
@@ -56,7 +59,7 @@ class TransformerABSA(ABSAAnalyzer):
         )
         self.model = model
         self.nlp = spacy.load("en_core_web_sm")
-        print(f"✓ TransformerABSA loaded with HuggingFace API")
+        print(f"TransformerABSA loaded with HuggingFace API")
 
     def analyze(self, text: str) -> List[AspectSentiment]:
         """Extract aspects and classify sentiment for each."""
@@ -65,7 +68,31 @@ class TransformerABSA(ABSAAnalyzer):
 
         # Extract aspects using spaCy (noun chunks)
         doc = self.nlp(text)
-        aspects = list(set([chunk.text for chunk in doc.noun_chunks]))
+
+        # Filter out pronouns and non-meaningful aspects
+        invalid_aspects = {'i', 'you', 'he', 'she', 'it', 'we', 'they', 'them', 'him', 'her',
+                          'which', 'that', 'this', 'these', 'those', 'what', 'whatever',
+                          'who', 'whom', 'whose', 'anyone', 'someone', 'everyone', 'nothing',
+                          'something', 'anything', 'everything'}
+
+        aspects = []
+        for chunk in doc.noun_chunks:
+            # Get the root word of the chunk
+            chunk_text = chunk.text.strip()
+            chunk_lower = chunk_text.lower()
+
+            # Skip if it's a pronoun or invalid aspect
+            if chunk_lower in invalid_aspects:
+                continue
+
+            # Skip single-word pronouns based on POS tag
+            if len(chunk) == 1 and chunk[0].pos_ == "PRON":
+                continue
+
+            aspects.append(chunk_text)
+
+        # Remove duplicates while preserving order
+        aspects = list(dict.fromkeys(aspects))
 
         if not aspects:
             return []
