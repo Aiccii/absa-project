@@ -1,11 +1,16 @@
-# data6-llm-project
-
-## Name
-LLM Sentiment Project - Data 6
+# Data6-LLM-Project
 
 ## Description
-It's a comprehensive Aspect-Based Sentiment Analysis (ABSA) system that can identify aspects (features, attributes) mentioned in text and  determine the sentiment expressed toward each aspect
+This project focuses on implementing and comparing three approaches to solve a specific problem using large language models (LLMs). The goal is to evaluate their performance, analyze their strengths and weaknesses, and provide insights into their use cases.
 
-## Participating Authors
-* Yassine Aichi
-* Ionut Diaconu
+## Features
+- **Three Implementations**: Includes three distinct approaches to solving the problem.
+- **Demonstration Notebook**: A Jupyter notebook to showcase the implementations, compare outputs, and analyze performance.
+- **Comprehensive Report**: A detailed PDF report covering methodology, results, and analysis.
+- **Unit Tests**: Thorough test coverage to ensure reliability and correctness.
+
+## Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/nemo30s/data6-llm-project.git
+   cd data6-llm-project

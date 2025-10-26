@@ -1,4 +1,3 @@
-
 #  @dataclass: Automatically creates __init__, stores data cleanly
 # ABC and @abstractmethod: Forces subclasses to implement analyze()
 # AspectSentiment: Standard format for ALL implementations to return
