@@ -1,0 +1,334 @@
+{
+  "test_samples": [
+    {
+      "text": "But the staff was so horrible to us.",
+      "ground_truth": [
+        {
+          "aspect": "staff",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "To be completely fair, the only redeeming factor was the food, which was above average, but couldn't make up for all the other deficiencies of Teodora.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The food is uniformly exceptional, with a very capable kitchen which will proudly whip up whatever you feel like eating, whether it's on the menu or not.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "kitchen",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "menu",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "Not only was the food outstanding, but the little 'perks' were great.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "perks",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).",
+      "ground_truth": [
+        {
+          "aspect": "orrechiete with sausage and chicken",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "waiters",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "meats",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "dish",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "The Bagels have an outstanding taste with a terrific texture, both chewy yet not gummy.",
+      "ground_truth": [
+        {
+          "aspect": "Bagels",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Nevertheless the food itself is pretty good.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "i've noticed megadeth, mr. scruff, st. germain, traditional vietnamese songs, black sabbath, jay-z, and daft punk all being played.",
+      "ground_truth": [
+        {
+          "aspect": "songs",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "They did not have mayonnaise, forgot our toast, left out ingredients (ie cheese in an omelet), below hot temperatures and the bacon was so over cooked it crumbled on the plate when you touched it.",
+      "ground_truth": [
+        {
+          "aspect": "toast",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "mayonnaise",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "bacon",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "cheese",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "ingredients",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "plate",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "omelet",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "It took half an hour to get our check, which was perfect since we could sit, have drinks and talk!",
+      "ground_truth": [
+        {
+          "aspect": "drinks",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "check",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "The design and atmosphere is just as good.",
+      "ground_truth": [
+        {
+          "aspect": "design",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "atmosphere",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "He has visited Thailand and is quite expert on the cuisine.",
+      "ground_truth": [
+        {
+          "aspect": "cuisine",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The pizza is the best if you like thin crusted pizza.",
+      "ground_truth": [
+        {
+          "aspect": "pizza",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "thin crusted pizza",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "All the money went into the interior decoration, none of it went to the chefs.",
+      "ground_truth": [
+        {
+          "aspect": "interior decoration",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "chefs",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "The seats are uncomfortable if you are sitting against the wall on wooden benches.",
+      "ground_truth": [
+        {
+          "aspect": "seats",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "I asked for seltzer with lime, no ice.",
+      "ground_truth": [
+        {
+          "aspect": "seltzer with lime",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "Don't go alone---even two people isn't enough for the whole experience, with pickles and a selection of meats and seafoods.",
+      "ground_truth": [
+        {
+          "aspect": "pickles",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "selection of meats and seafoods",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "My suggestion is to eat family style because you'll want to try the other dishes.",
+      "ground_truth": [
+        {
+          "aspect": "dishes",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "eat family style",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Best of all is the warm vibe, the owner is super friendly and service is fast.",
+      "ground_truth": [
+        {
+          "aspect": "vibe",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "owner",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "service",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Faan's got a great concept but a little rough on the delivery.",
+      "ground_truth": [
+        {
+          "aspect": "delivery",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "From the incredible food, to the warm atmosphere, to the friendly service, this downtown neighborhood spot doesn't miss a beat.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "atmosphere",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "service",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Great food at REASONABLE prices, makes for an evening that can't be beat!",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "prices",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "this little place has a cute interior decor and affordable city prices.",
+      "ground_truth": [
+        {
+          "aspect": "interior deco",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "prices",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Two words: Free wine.",
+      "ground_truth": [
+        {
+          "aspect": "wine",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The price is reasonable although the service is poor.",
+      "ground_truth": [
+        {
+          "aspect": "price",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "service",
+          "sentiment": "negative"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "source": "SemEval-2014 Task 4",
+    "domain": "restaurants",
+    "total_samples": 25
+  }
+}

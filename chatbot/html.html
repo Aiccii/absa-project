@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment Chatbot</title>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #1e1e2e;
+      color: #e2e2e2;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 450px;
+      height: 650px;
+      display: flex;
+      flex-direction: column;
+      background-color: #2b2b3c;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 15px;
+      background-color: #3a3a4f;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #444;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .user {
+      align-self: flex-end;
+      background-color: #2563eb;
+      color: #fff;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background-color: #3f3f57;
+      color: #f5f5f5;
+    }
+
+    .chat-footer {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background-color: #3a3a4f;
+      border-top: 1px solid #444;
+      gap: 8px;
+    }
+
+    select {
+      background-color: #2b2b3c;
+      color: #e2e2e2;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 14px;
+    }
+
+    input {
+      flex: 1;
+      background-color: #2b2b3c;
+      border: 1px solid #555;
+      border-radius: 6px;
+      color: #e2e2e2;
+      padding: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #2563eb;
+      border: none;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #555;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🧠 Sentiment Chatbot</div>
+    <div class="chat-body" id="chat-body"></div>
+
+    <div class="chat-footer">
+      <select id="chatbot-type">
+        <option value="positive">Positive Chatbot</option>
+        <option value="negative">Negative Chatbot</option>
+        <option value="neutral">Neutral Chatbot</option>
+      </select>
+      <input type="text" id="user-input" placeholder="Type your message..." />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBody = document.getElementById("chat-body");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const chatbotType = document.getElementById("chatbot-type");
+
+    sendBtn.addEventListener("click", sendMessage);
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      const type = chatbotType.value;
+      appendMessage(text, "user");
+      userInput.value = "";
+
+      appendMessage("Typing...", "bot", true);
+
+      try {
+        const response = await fetch("http://localhost:8080/api/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message: text, type }),
+        });
+
+        const data = await response.json();
+        removeTypingIndicator();
+        appendMessage(data.reply || "No response from server.", "bot");
+      } catch (error) {
+        removeTypingIndicator();
+        appendMessage("Error: Unable to reach the API.", "bot");
+      }
+    }
+
+    function appendMessage(message, sender, isTyping = false) {
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("message", sender);
+      msgDiv.textContent = message;
+      if (isTyping) msgDiv.id = "typing-msg";
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const typingMsg = document.getElementById("typing-msg");
+      if (typingMsg) typingMsg.remove();
+    }
+  </script>
+</body>
+</html>
