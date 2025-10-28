@@ -1,12 +1,11 @@
 """
 LLM-Based ABSA using Ollama.
-Uses a local LLM (e.g., deepseek-r1:1.5b) for aspect extraction and sentiment classification.
+Uses a local LLM (mistral:7b) for aspect extraction and sentiment classification.
 """
 
 import ollama
 import json
 import time
-import pandas as pd
 from typing import List
 from src.base import ABSAAnalyzer, AspectSentiment
 

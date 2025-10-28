@@ -21,6 +21,30 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 from src.base import ABSAAnalyzer, AspectSentiment
 
 
+# HELPER FUNCTIONS
+def _is_negated(token) -> bool:
+    """
+    Check if a token (typically adjective/verb) is negated.
+    Looks for dependency children like 'not', "n't".
+    """
+    for child in token.children:
+        if child.dep_ == "neg":
+            return True
+    return False
+
+
+def _score_to_label(score: float) -> str:
+    """
+    Map continuous sentiment score to discrete label.
+    """
+    if score > 0.05:
+        return "positive"
+    elif score < -0.05:
+        return "negative"
+    else:
+        return "neutral"
+
+
 class LexiconABSA(ABSAAnalyzer):
     """Lexicon-based ABSA implementation."""
 
@@ -33,16 +57,7 @@ class LexiconABSA(ABSAAnalyzer):
         self.nlp = spacy.load(model_name)
         self.lexicon = SentimentIntensityAnalyzer()
 
-    # HELPER FUNCTIONS
-    def _is_negated(self, token) -> bool:
-        """
-        Check if a token (typically adjective/verb) is negated.
-        Looks for dependency children like 'not', "n't".
-        """
-        for child in token.children:
-            if child.dep_ == "neg":
-                return True
-        return False
+
 
     def _get_sentiment_score(self, word: str, negated: bool = False) -> float:
         """
@@ -54,16 +69,6 @@ class LexiconABSA(ABSAAnalyzer):
             score *= -1
         return score
 
-    def _score_to_label(self, score: float) -> str:
-        """
-        Map continuous sentiment score to discrete label.
-        """
-        if score > 0.05:
-            return "positive"
-        elif score < -0.05:
-            return "negative"
-        else:
-            return "neutral"
 
     # MAIN ANALYSIS METHOD
     def analyze(self, text: str) -> List[AspectSentiment]:
@@ -88,14 +93,14 @@ class LexiconABSA(ABSAAnalyzer):
             # 2.1 Check adjectival modifiers (e.g., "delicious pizza")
             for child in aspect.children:
                 if child.dep_ == "amod" and child.pos_ == "ADJ":
-                    neg = self._is_negated(child)
+                    neg = _is_negated(child)
                     score = self._get_sentiment_score(child.text, negated=neg)
                     sentiment_scores.append(score)
 
             # 2.2 Check verbs/adjectives governing the aspect (e.g., "pizza was amazing")
             if aspect.dep_ in ("nsubj", "dobj") and aspect.head.pos_ in ("ADJ", "VERB"):
                 head = aspect.head
-                neg = self._is_negated(head)
+                neg = _is_negated(head)
                 score = self._get_sentiment_score(head.text, negated=neg)
                 sentiment_scores.append(score)
 
@@ -103,14 +108,14 @@ class LexiconABSA(ABSAAnalyzer):
             if not sentiment_scores:
                 for token in doc:
                     if token.pos_ == "ADJ" and abs(token.i - aspect.i) <= 3:
-                        neg = self._is_negated(token)
+                        neg = _is_negated(token)
                         score = self._get_sentiment_score(token.text, negated=neg)
                         sentiment_scores.append(score)
 
             # Step 3: Aggregate sentiment scores
             if sentiment_scores:
                 avg_score = sum(sentiment_scores) / len(sentiment_scores)
-                label = self._score_to_label(avg_score)
+                label = _score_to_label(avg_score)
                 confidence = min(1.0, abs(avg_score))  # use |score| as proxy
             else:
                 # If no opinion found, mark as neutral with low confidence
