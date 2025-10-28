@@ -18,7 +18,7 @@ A comprehensive comparison of three approaches to Aspect-Based Sentiment Analysi
 This project implements and compares three different methods for identifying aspects in text and determining sentiment toward each aspect:
 
 1. **LexiconABSA** - Rule-based approach using spaCy and VADER sentiment lexicon
-2. **TransformerABSA** - Deep learning approach using HuggingFace DeBERTa model via API
+2. **TransformerABSA** - Deep learning approach using HuggingFace model via API
 3. **LLMABSA** - Large language model approach using Ollama with mistral:7b
 
 All three implementations share a unified API, making them easy to compare and swap.
@@ -76,23 +76,6 @@ ollama serve
 ---
 
 ## Dependencies
-
-**Core Libraries:**
-- `spacy>=3.7.0` - Natural language processing
-- `vaderSentiment>=3.3.2` - Sentiment lexicon for rule-based approach
-- `huggingface-hub==0.36.0` - HuggingFace API access
-- `ollama>=0.1.0` - Local LLM inference
-- `python-dotenv==1.1.1` - Environment variable management
-
-**Data & Testing:**
-- `pandas>=2.0.0` - Data manipulation
-- `numpy>=1.24.0` - Numerical operations
-- `pytest>=7.4.0` - Testing framework
-- `jupyter>=1.0.0` - Notebooks
-
-**(for notebooks):**
-- `matplotlib>=3.7.0` - Visualization
-- `seaborn` - Statistical plots
 
 See `requirements.txt` for complete list.
 
