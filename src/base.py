@@ -19,7 +19,7 @@ class AspectSentiment:
 
     Attributes:
         aspect (str): The aspect/feature mentioned in the text
-        sentiment (str): Sentiment label - 'positive', 'negative', or 'neutral'
+        sentiment (str): Sentiment label : 'positive', 'negative', or 'neutral'
         confidence (float): Confidence score between 0.0 and 1.0
         text_span (Optional[Tuple[int, int]]): Start and end position in original text
     """

@@ -24,7 +24,7 @@ class LLMABSA(ABSAAnalyzer):
         self.model = model
         self.max_retries = max_retries
 
-        # Verify Ollama is running
+        # verify Ollama is running
         try:
             ollama.list()
             print(f"LLMABSA loaded with model: {model}")
@@ -36,7 +36,6 @@ class LLMABSA(ABSAAnalyzer):
         if not text or not text.strip():
             raise ValueError("Input text cannot be empty")
 
-        # Craft prompt - using the working version
         prompt = f"""
     You are an Aspect-Based Sentiment Analysis assistant.
     You will be provided with a text and you need to output results based on the following requirements.
@@ -98,7 +97,7 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
     "{text}"
     """
 
-        # Retry loop for robustness
+        # retry loop for robustness
         for attempt in range(self.max_retries):
             try:
                 response = ollama.chat(
@@ -109,31 +108,31 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
 
                 content = response["message"]["content"]
 
-                # Extract JSON from response - find first [ and first ] after it
+                # Extract JSON from response
                 start = content.find("[")
                 if start == -1:
                     raise ValueError("No JSON array found in response")
 
-                # Find the matching closing bracket
+                # find the matching closing bracket
                 end = content.find("]", start) + 1
                 if end == 0:
                     raise ValueError("No closing bracket found in JSON response")
 
                 json_str = content[start:end]
 
-                # Clean up any extra whitespace or newlines within the JSON
+                # clean up any extra whitespace or newlines in the JSON
                 json_str = json_str.replace('\n', ' ').strip()
 
                 json_data = json.loads(json_str)
                 # print(json_data)
 
-                # Convert to AspectSentiment objects
+                # convert to AspectSentiment objects
                 results = []
                 for item in json_data:
                     aspect = item.get('aspect', '').strip()
                     sentiment_raw = item.get('sentiment', 'neutral').lower()
 
-                    # Clean sentiment: extract only 'positive', 'negative', or 'neutral'
+                    # extract only 'positive', 'negative', or 'neutral'
                     if 'positive' in sentiment_raw:
                         sentiment = 'positive'
                     elif 'negative' in sentiment_raw:
@@ -169,23 +168,3 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
         return []
 
 
-# if __name__ == "__main__":
-#     analyzer = LLMABSA()
-#
-#     aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
-#     print(aspects)
-#
-#
-#     # Dataset source: Amazon reviews dataset from Kaggle
-#     # URL: https://www.kaggle.com/datasets/tarkkaanko/amazon
-#     # df = pd.read_csv('../data/amazon_reviews.csv')
-#     # test_texts = df['reviewText'].head(5)
-#     #
-#     # results = []
-#     #
-#     # for i, text in enumerate(test_texts):
-#     #     print(f"\nAnalyzing review {i}...")
-#     #     aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
-#     #     results.append({"review": text, "aspects": [a.__dict__ for a in aspects]})
-#     #
-#     # print(json.dumps(results, indent=2))
