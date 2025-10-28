@@ -30,7 +30,7 @@ def run_tests():
                 if not results:
                     print("  No aspects detected.")
                 for r in results:
-                    print(f"  → {r.aspect}: {r.sentiment.upper()} ({r.confidence:.2%})")
+                    print(f"{r.aspect}: {r.sentiment.upper()} ({r.confidence:.2%}) -- Position In Text: ({r.text_span})")
             except Exception as e:
                 print(f"  Error: {e}")
 

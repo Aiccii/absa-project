@@ -120,7 +120,7 @@ class TransformerABSA(ABSAAnalyzer):
             else:
                 sentiment = 'neutral'
 
-            # Find aspect position in text
+            # aspect position in text
             aspect_start = text.lower().find(aspect.lower())
             text_span = (aspect_start, aspect_start + len(aspect)) if aspect_start != -1 else None
 

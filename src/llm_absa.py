@@ -146,7 +146,7 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
                     if not aspect:
                         continue
 
-                    # Find aspect position in text
+                    # aspect position in text
                     aspect_start = text.lower().find(aspect.lower())
                     text_span = (aspect_start, aspect_start + len(aspect)) if aspect_start != -1 else None
 
