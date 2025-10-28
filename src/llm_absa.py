@@ -155,7 +155,6 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
                         sentiment=sentiment,
                         confidence=confidence,
                         text_span=text_span,
-                        opinion_words=None
                     ))
                 return results
 

@@ -78,10 +78,10 @@ def create_test_samples_from_semeval(
         output_file: Output JSON file path
         num_samples: Number of samples to include
     """
-    print(f"📖 Parsing {xml_file}...")
+    print(f"Parsing {xml_file}...")
     samples = parse_semeval_xml(xml_file, max_samples=num_samples)
 
-    print(f"✓ Extracted {len(samples)} samples")
+    print(f"Extracted {len(samples)} samples")
 
     # Create output in the same format as test_samples.json
     output_data = {
@@ -97,22 +97,22 @@ def create_test_samples_from_semeval(
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(output_data, f, indent=2, ensure_ascii=False)
 
-    print(f"✓ Saved to {output_file}")
+    print(f"Saved to {output_file}")
 
     # Show statistics
-    print(f"\n📊 Statistics:")
+    print(f"\nStatistics:")
     total_aspects = sum(len(s['ground_truth']) for s in samples)
     sentiments = [gt['sentiment'] for s in samples for gt in s['ground_truth']]
 
-    print(f"  Total aspects: {total_aspects}")
-    print(f"  Avg aspects per text: {total_aspects / len(samples):.2f}")
-    print(f"  Sentiment distribution:")
+    print(f"Total aspects: {total_aspects}")
+    print(f"Avg aspects per text: {total_aspects / len(samples):.2f}")
+    print(f"Sentiment distribution:")
     for sentiment in ['positive', 'negative', 'neutral']:
         count = sentiments.count(sentiment)
         print(f"    {sentiment}: {count} ({count / len(sentiments) * 100:.1f}%)")
 
     # Show first 3 examples
-    print(f"\n📝 First 3 examples:")
+    print(f"\nFirst 3 examples:")
     for i, sample in enumerate(samples[:3]):
         print(f"\n{i + 1}. \"{sample['text']}\"")
         for gt in sample['ground_truth']:
@@ -135,13 +135,13 @@ if __name__ == '__main__':
 
     try:
         create_test_samples_from_semeval(xml_file, output_file, num_samples)
-        print(f"\n✅ Done! You can now use '{output_file}' in your notebooks.")
-        print(f"\n💡 To use in notebooks, update the file path:")
+        print(f"\nDone! You can now use '{output_file}' in your notebooks.")
+        print(f"\nTo use in notebooks, update the file path:")
         print(f"   with open('../data/{output_file}', 'r') as f:")
 
     except FileNotFoundError:
-        print(f"\n❌ Error: Could not find '{xml_file}'")
+        print(f"\nError: Could not find '{xml_file}'")
         print(f"Usage: python parse_semeval.py <xml_file> [num_samples] [output_file]")
         print(f"Example: python parse_semeval.py Restaurants_Train.xml 100 restaurant_test.json")
     except Exception as e:
-        print(f"\n❌ Error: {e}")
+        print(f"\nError: {e}")

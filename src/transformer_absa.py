@@ -129,7 +129,6 @@ class TransformerABSA(ABSAAnalyzer):
                 sentiment=sentiment,
                 confidence=pred['score'],
                 text_span=text_span,
-                opinion_words=None
             ))
 
         return results

@@ -1,0 +1,590 @@
+{
+  "test_samples": [
+    {
+      "text": "Overall A oh ya even though there is waiting it is deff worth it",
+      "ground_truth": [
+        {
+          "aspect": "waiting",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Order the panang duck, it's fantastic.",
+      "ground_truth": [
+        {
+          "aspect": "panang duck",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "They have authentic Indian at amazin prices.",
+      "ground_truth": [
+        {
+          "aspect": "Indian",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "prices",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Other than the crappy service from two individuals, it's great.",
+      "ground_truth": [
+        {
+          "aspect": "service",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Whem asked, we had to ask more detailed questions so that we knew what the specials were.",
+      "ground_truth": [
+        {
+          "aspect": "specials",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "It took half an hour to get our check, which was perfect since we could sit, have drinks and talk!",
+      "ground_truth": [
+        {
+          "aspect": "drinks",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "check",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "I have tried to make reservations, but both times, the hostess didn't have my name.",
+      "ground_truth": [
+        {
+          "aspect": "reservations",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "hostess",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Not only was the food outstanding, but the little 'perks' were great.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "perks",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The pizza was pretty good and huge.",
+      "ground_truth": [
+        {
+          "aspect": "pizza",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The place is so cool and the service is prompt and curtious.",
+      "ground_truth": [
+        {
+          "aspect": "service",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "place",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "After really enjoying ourselves at the bar we sat down at a table and had dinner.",
+      "ground_truth": [
+        {
+          "aspect": "bar",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "table",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "dinner",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "The food was delicious but do not come here on a empty stomach.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "The price is reasonable although the service is poor.",
+      "ground_truth": [
+        {
+          "aspect": "price",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "service",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Faan's got a great concept but a little rough on the delivery.",
+      "ground_truth": [
+        {
+          "aspect": "delivery",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "The wine list is excellent.",
+      "ground_truth": [
+        {
+          "aspect": "wine list",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Not impressed with the food.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Le Pere Pinard has a $15 pre-theater menu that is outstanding.",
+      "ground_truth": [
+        {
+          "aspect": "pre-theater menu",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Ive been to many Thai restaurants in Manhattan before, and Toons is by far the best Thai food Ive had (except for my mom's of course).",
+      "ground_truth": [
+        {
+          "aspect": "Thai food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Unfortunately, the food is outstanding, but everything else about this restaurant is the pits.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "With the great variety on the menu , I eat here often and never get bored .",
+      "ground_truth": [
+        {
+          "aspect": "menu",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Best of all is the warm vibe, the owner is super friendly and service is fast.",
+      "ground_truth": [
+        {
+          "aspect": "vibe",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "owner",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "service",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Go here for a romantic dinner but not for an all out wow dining experience.",
+      "ground_truth": [
+        {
+          "aspect": "dinner",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "dining",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The fried rice is amazing here.",
+      "ground_truth": [
+        {
+          "aspect": "fried rice",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Nevertheless the food itself is pretty good.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).",
+      "ground_truth": [
+        {
+          "aspect": "orrechiete with sausage and chicken",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "waiters",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "meats",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "dish",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "I also recommend the rice dishes or the different varieties of congee (rice porridge).",
+      "ground_truth": [
+        {
+          "aspect": "rice dishes",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "congee (rice porridge)",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "If you love wine and cheese and delicious french fare, you'll love Artisanal!",
+      "ground_truth": [
+        {
+          "aspect": "wine",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "french fare",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "cheese",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The food is uniformly exceptional, with a very capable kitchen which will proudly whip up whatever you feel like eating, whether it's on the menu or not.",
+      "ground_truth": [
+        {
+          "aspect": "food",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "kitchen",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "menu",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "The Bagels have an outstanding taste with a terrific texture, both chewy yet not gummy.",
+      "ground_truth": [
+        {
+          "aspect": "Bagels",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "They wouldnt even let me finish my glass of wine before offering another.",
+      "ground_truth": [
+        {
+          "aspect": "glass of wine",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "Our server checked on us maybe twice during the entire meal.",
+      "ground_truth": [
+        {
+          "aspect": "server",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "meal",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "We had the lobster sandwich and it was FANTASTIC.",
+      "ground_truth": [
+        {
+          "aspect": "lobster sandwich",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The lava cake dessert was incredible and I recommend it.",
+      "ground_truth": [
+        {
+          "aspect": "lava cake dessert",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Some baby pizzas get their wish.",
+      "ground_truth": [
+        {
+          "aspect": "baby pizzas",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "Don't go alone---even two people isn't enough for the whole experience, with pickles and a selection of meats and seafoods.",
+      "ground_truth": [
+        {
+          "aspect": "pickles",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "selection of meats and seafoods",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "At the end you're left with a mild broth with noodles that you can slurp out of a cup.",
+      "ground_truth": [
+        {
+          "aspect": "broth with noodles",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "But the staff was so horrible to us.",
+      "ground_truth": [
+        {
+          "aspect": "staff",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "it's a perfect place to have a amanzing indian food.",
+      "ground_truth": [
+        {
+          "aspect": "indian food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "An oasis of refinement:  Food, though somewhat uneven, often reaches the pinnacles of new American fine cuisine - chef's passion (and kitchen's precise execution) is most evident in the fish dishes and soups.",
+      "ground_truth": [
+        {
+          "aspect": "Food",
+          "sentiment": "neutral"
+        },
+        {
+          "aspect": "chef",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "fish dishes",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "soups",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "kitchen",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "cuisine",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "The menu is very limited - i think we counted 4 or 5 entrees.",
+      "ground_truth": [
+        {
+          "aspect": "menu",
+          "sentiment": "negative"
+        },
+        {
+          "aspect": "entrees",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "He has visited Thailand and is quite expert on the cuisine.",
+      "ground_truth": [
+        {
+          "aspect": "cuisine",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Three courses - choices include excellent mussels, puff pastry goat cheese and salad with a delicious dressing, and a hanger steak au poivre that is out of this world.",
+      "ground_truth": [
+        {
+          "aspect": "mussels",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "puff pastry goat cheese",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "salad with a delicious dressing",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "hanger steak au poivre",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "courses",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "All the money went into the interior decoration, none of it went to the chefs.",
+      "ground_truth": [
+        {
+          "aspect": "interior decoration",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "chefs",
+          "sentiment": "negative"
+        }
+      ]
+    },
+    {
+      "text": "Deep Fried Skewers are good and still rare to find in NYC.",
+      "ground_truth": [
+        {
+          "aspect": "Deep Fried Skewers",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "I love Indian food and consider myself to be quite an expert on it.",
+      "ground_truth": [
+        {
+          "aspect": "Indian food",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "good selection of wines ranging from affordable to high end.",
+      "ground_truth": [
+        {
+          "aspect": "selection of wines",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Wine list selection is good and wine-by-the-glass was generously filled to the top.",
+      "ground_truth": [
+        {
+          "aspect": "Wine list selection",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "wine-by-the-glass",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "i've noticed megadeth, mr. scruff, st. germain, traditional vietnamese songs, black sabbath, jay-z, and daft punk all being played.",
+      "ground_truth": [
+        {
+          "aspect": "songs",
+          "sentiment": "neutral"
+        }
+      ]
+    },
+    {
+      "text": "We always have a delicious meal and always leave feeling satisfied.",
+      "ground_truth": [
+        {
+          "aspect": "meal",
+          "sentiment": "positive"
+        }
+      ]
+    },
+    {
+      "text": "Right off the L in Brooklyn this is a nice cozy place with good pizza.",
+      "ground_truth": [
+        {
+          "aspect": "pizza",
+          "sentiment": "positive"
+        },
+        {
+          "aspect": "place",
+          "sentiment": "positive"
+        }
+      ]
+    }
+  ]
+}
