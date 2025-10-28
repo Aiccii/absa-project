@@ -28,18 +28,28 @@ app.add_middleware(
 # Get the directory where app.py is located
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Mount static files (for css.css and js.js)
-app.mount("/static", StaticFiles(directory=BASE_DIR), name="static")
-
 class ChatRequest(BaseModel):
     message: str
     model: str
 
-
 @app.get("/")
 async def read_root():
-    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+    # Use absolute path to index.html
+    index_path = os.path.join(BASE_DIR, "index.html")
+    print(f"Serving index.html from: {index_path}")  # Debug print
+    return FileResponse(index_path)
 
+@app.get("/style.css")
+async def get_css():
+    css_path = os.path.join(BASE_DIR, "style.css")
+    print(f"Serving style.css from: {css_path}")  # Debug print
+    return FileResponse(css_path)
+
+@app.get("/script.js")
+async def get_js():
+    js_path = os.path.join(BASE_DIR, "script.js")
+    print(f"Serving script.js from: {js_path}")  # Debug print
+    return FileResponse(js_path)
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
