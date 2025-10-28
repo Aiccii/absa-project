@@ -134,18 +134,18 @@ class TransformerABSA(ABSAAnalyzer):
         return results
 
 
-# simple test
-if __name__ == "__main__":
-    analyzer = TransformerABSA()
-
-    test_texts = [
-        "The car is nice, but the tires are loud",
-        "The battery life is terrible but the camera is excellent.",
-        "The pizza was delicious but the service was slow."
-    ]
-
-    for text in test_texts:
-        print(f"\nText: {text}")
-        results = analyzer.analyze(text)
-        for r in results:
-            print(f"  → {r.aspect}: {r.sentiment.upper()} ({r.confidence:.2%})")
+# # simple test
+# if __name__ == "__main__":
+#     analyzer = TransformerABSA()
+#
+#     test_texts = [
+#         "The car is nice, but the tires are loud",
+#         "The battery life is terrible but the camera is excellent.",
+#         "The pizza was delicious but the service was slow."
+#     ]
+#
+#     for text in test_texts:
+#         print(f"\nText: {text}")
+#         results = analyzer.analyze(text)
+#         for r in results:
+#             print(f"  → {r.aspect}: {r.sentiment.upper()} ({r.confidence:.2%})")

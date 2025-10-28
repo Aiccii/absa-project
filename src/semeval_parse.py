@@ -1,6 +1,6 @@
 """
 SemEval ABSA Dataset Parser
-Converts SemEval-2014 Task 4 XML format to test_samples.json format
+Converts SemEval-2014 Task 4 XML format to json format
 """
 
 import xml.etree.ElementTree as ET
@@ -17,7 +17,7 @@ def parse_semeval_xml(xml_file: str, max_samples: int = None) -> List[Dict]:
         max_samples: Maximum number of samples to extract (None for all)
 
     Returns:
-        List of samples in test_samples.json format
+        List of samples in json format
     """
     tree = ET.parse(xml_file)
     root = tree.getroot()
@@ -71,7 +71,7 @@ def create_test_samples_from_semeval(
         num_samples: int = 50
 ):
     """
-    Create a test_samples.json file from SemEval XML
+    Create a json file from SemEval XML
 
     Args:
         xml_file: Path to SemEval XML file
@@ -83,7 +83,7 @@ def create_test_samples_from_semeval(
 
     print(f"Extracted {len(samples)} samples")
 
-    # Create output in the same format as test_samples.json
+    # Create output in the same format as json
     output_data = {
         'test_samples': samples,
         'metadata': {

@@ -169,23 +169,23 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
         return []
 
 
-if __name__ == "__main__":
-    analyzer = LLMABSA()
-
-    aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
-    print(aspects)
-
-
-    # Dataset source: Amazon reviews dataset from Kaggle
-    # URL: https://www.kaggle.com/datasets/tarkkaanko/amazon
-    # df = pd.read_csv('../data/amazon_reviews.csv')
-    # test_texts = df['reviewText'].head(5)
-    #
-    # results = []
-    #
-    # for i, text in enumerate(test_texts):
-    #     print(f"\nAnalyzing review {i}...")
-    #     aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
-    #     results.append({"review": text, "aspects": [a.__dict__ for a in aspects]})
-    #
-    # print(json.dumps(results, indent=2))
+# if __name__ == "__main__":
+#     analyzer = LLMABSA()
+#
+#     aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
+#     print(aspects)
+#
+#
+#     # Dataset source: Amazon reviews dataset from Kaggle
+#     # URL: https://www.kaggle.com/datasets/tarkkaanko/amazon
+#     # df = pd.read_csv('../data/amazon_reviews.csv')
+#     # test_texts = df['reviewText'].head(5)
+#     #
+#     # results = []
+#     #
+#     # for i, text in enumerate(test_texts):
+#     #     print(f"\nAnalyzing review {i}...")
+#     #     aspects = analyzer.analyze("Our agreed favorite is the orrechiete with sausage and chicken (usually the waiters are kind enough to split the dish in half so you get to sample both meats).")
+#     #     results.append({"review": text, "aspects": [a.__dict__ for a in aspects]})
+#     #
+#     # print(json.dumps(results, indent=2))
