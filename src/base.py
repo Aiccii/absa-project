@@ -22,13 +22,11 @@ class AspectSentiment:
         sentiment (str): Sentiment label - 'positive', 'negative', or 'neutral'
         confidence (float): Confidence score between 0.0 and 1.0
         text_span (Optional[Tuple[int, int]]): Start and end position in original text
-        opinion_words (Optional[List[str]]): Words expressing the sentiment
     """
     aspect: str
     sentiment: str  # 'positive', 'negative', 'neutral'
     confidence: float  # 0.0 to 1.0
     text_span: Optional[Tuple[int, int]] = None
-    opinion_words: Optional[List[str]] = None
 
     def __post_init__(self):
         """Validate the data after initialization."""
