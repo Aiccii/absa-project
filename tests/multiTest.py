@@ -26,11 +26,11 @@ def use_array(arr):
 
     for text_element in arr:
         print("Transformer : ")
-        print(analyzer_transformer.analyze(text_element))
+        print(format_results(analyzer_transformer.analyze(text_element)))
         print("\nLLM : ")
-        print(analyzer_llm.analyze(text_element))
+        print(format_results(analyzer_llm.analyze(text_element)))
         print("\nLexicon : ")
-        print(analyzer_lexicon.analyze(text_element))
+        print(format_results(analyzer_lexicon.analyze(text_element)))
         print("=" * 80)
 
 
