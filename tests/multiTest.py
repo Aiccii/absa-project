@@ -25,6 +25,7 @@ def use_array(arr):
     analyzer_lexicon = LexiconABSA()
 
     for text_element in arr:
+        print(text_element)
         print("Transformer : ")
         print(format_results(analyzer_transformer.analyze(text_element)))
         print("\nLLM : ")
