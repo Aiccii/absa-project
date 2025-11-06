@@ -159,7 +159,7 @@ Output: [{{"aspect": "noise level", "sentiment": "negative", "confidence": 0.86}
 
             except Exception as e:
                 if attempt < self.max_retries - 1:
-                    print(f"⚠️ Error: {e}, retrying...")
+                    print(f"Error: {e}, retrying...")
                     time.sleep(1)
                 else:
                     print(f"All {self.max_retries} attempts failed: {e}")
